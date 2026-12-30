@@ -19,13 +19,10 @@ jsoup-version = "1.23.2"
 lombok-version = "1.18.48"
 meanbean-version = "3.0.0-M9"
 mockito-core-version = "5.24.0"
-silly-bean-version = "3.0"
 silly-collection-version = "30.0"
 test-object-version = "9.1"
 testng-version = "7.12.0"
-throwable-version = "3"
 transform-json-api-version = "1"
-xml-extensions-version = "8.2"
 xml-jackson-extensions-version = "2.1"
 
 [libraries]
@@ -43,13 +40,10 @@ jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup-version" }
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombok-version" }
 meanbean = { module = "com.github.meanbeanlib:meanbean", version.ref = "meanbean-version" }
 mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito-core-version" }
-silly-bean = { module = "io.github.astrapi69:silly-bean", version.ref = "silly-bean-version" }
 silly-collection = { module = "io.github.astrapi69:silly-collection", version.ref = "silly-collection-version" }
 test-object = { module = "io.github.astrapi69:test-object", version.ref = "test-object-version" }
 testng = { module = "org.testng:testng", version.ref = "testng-version" }
-throwable = { module = "io.github.astrapi69:throwable", version.ref = "throwable-version" }
 transform-json-api = { module = "io.github.astrapi69:transform-json-api", version.ref = "transform-json-api-version" }
-xml-extensions = { module = "io.github.astrapi69:xml-extensions", version.ref = "xml-extensions-version" }
 xml-jackson-extensions = { module = "io.github.astrapi69:xml-jackson-extensions", version.ref = "xml-jackson-extensions-version" }
 
 [bundles]
@@ -65,7 +59,8 @@ core-dependencies = [
 test-compile-only = [
     "lombok",
 ]
-# Dependencies required for unit testing
+# Dependencies required for unit testing. No source names xml-jackson-extensions: it brings Woodstox, whose XML output
+# Json2XmlExtensionsTest expects
 unit-testing = [
     "file-worker",
     "hamcrest-core",
@@ -76,12 +71,9 @@ unit-testing = [
     "jsoup",
     "meanbean",
     "mockito-core",
-    "silly-bean",
     "silly-collection",
     "test-object",
     "testng",
-    "throwable",
-    "xml-extensions",
     "xml-jackson-extensions",
 ]
 
